@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+backend/.env
+backend/db.sqlite3
+backend/media/
+backend/staticfiles/
+backend/frontend_dist/
+backend/backups/
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+backend/lifeos.log
+*.jks
+*.keystore
+frontend/android/app/src/main/assets/public/

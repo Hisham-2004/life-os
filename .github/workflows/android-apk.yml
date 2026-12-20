@@ -1,0 +1,85 @@
+# Builds the LIFE OS Android app (APK) on GitHub's servers and publishes it on the Releases page.
+# Runs automatically when the app code changes on main, or manually: Actions → "Build Android APK" → Run workflow.
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    paths: ["frontend/**", ".github/workflows/android-apk.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # GitHub's ubuntu runners ship with the Android SDK (ANDROID_HOME) and accepted licenses;
+      # Gradle downloads any missing platform / build-tools automatically.
+
+      - name: Build web app and sync into Android project
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
+
+      - name: Prepare signing key (optional — only if secrets are set)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.LIFEOS_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/lifeos.jks"
+            echo "LIFEOS_KEYSTORE_FILE=$RUNNER_TEMP/lifeos.jks" >> "$GITHUB_ENV"
+            echo "SIGNED=true" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build APK
+        working-directory: frontend/android
+        env:
+          LIFEOS_KEYSTORE_PASSWORD: ${{ secrets.LIFEOS_KEYSTORE_PASSWORD }}
+          LIFEOS_KEY_ALIAS: ${{ secrets.LIFEOS_KEY_ALIAS }}
+          LIFEOS_KEY_PASSWORD: ${{ secrets.LIFEOS_KEY_PASSWORD }}
+          LIFEOS_VERSION_CODE: ${{ github.run_number }}
+          LIFEOS_VERSION_NAME: 1.0.${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          if [ "$SIGNED" = "true" ]; then
+            ./gradlew --no-daemon assembleRelease
+            cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/LIFE-OS.apk"
+          else
+            ./gradlew --no-daemon assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/LIFE-OS.apk"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LIFE-OS-apk
+          path: LIFE-OS.apk
+
+      - name: Publish to Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-v1.0.${{ github.run_number }}
+          name: LIFE OS Android 1.0.${{ github.run_number }}
+          make_latest: true
+          files: LIFE-OS.apk
+          body: |
+            Install **LIFE-OS.apk** on your Android phone (allow "Install unknown apps" for your browser/Files app when asked).
+            On first launch, enter your LIFE OS server address (shown in LIFE OS → Settings → Connect your phone).

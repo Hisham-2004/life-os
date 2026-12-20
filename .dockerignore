@@ -1,0 +1,8 @@
+frontend/node_modules
+frontend/dist
+backend/db.sqlite3
+backend/.env
+backend/media
+backend/frontend_dist
+backend/staticfiles
+**/__pycache__

@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens (RGB triplets) — light theme default, dark overrides */
+:root {
+  --bg: 244 246 251;
+  --surface: 255 255 255;
+  --elevated: 248 250 253;
+  --line: 222 227 238;
+  --fg: 15 23 42;
+  --muted: 82 94 120;
+  --faint: 140 150 172;
+  --accent: 8 145 178;
+  --violet: 124 58 237;
+  --success: 5 150 105;
+  --warn: 217 119 6;
+  --danger: 225 29 72;
+  color-scheme: light;
+}
+.dark {
+  --bg: 8 12 24;
+  --surface: 14 20 36;
+  --elevated: 20 28 48;
+  --line: 34 44 68;
+  --fg: 230 236 248;
+  --muted: 148 160 186;
+  --faint: 98 110 138;
+  --accent: 34 211 238;
+  --violet: 139 92 246;
+  --success: 16 185 129;
+  --warn: 245 158 11;
+  --danger: 244 63 94;
+  color-scheme: dark;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  .dark body {
+    background-image:
+      radial-gradient(1200px 600px at 85% -10%, rgb(139 92 246 / 0.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgb(34 211 238 / 0.06), transparent 60%);
+    background-attachment: fixed;
+  }
+  ::selection { background: rgb(var(--accent) / 0.3); }
+  * { scrollbar-width: thin; scrollbar-color: rgb(var(--line)) transparent; }
+  *:focus-visible { outline: 2px solid rgb(var(--accent) / 0.7); outline-offset: 2px; border-radius: 6px; }
+  input[type='date']::-webkit-calendar-picker-indicator,
+  input[type='datetime-local']::-webkit-calendar-picker-indicator,
+  input[type='time']::-webkit-calendar-picker-indicator { filter: invert(0.6); cursor: pointer; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-line/70 bg-surface/80 shadow-card; }
+  .glass { @apply border border-line/60 bg-surface/70 backdrop-blur-xl; }
+  .input {
+    @apply w-full rounded-lg border border-line bg-elevated/60 px-3 py-2 text-sm text-fg placeholder:text-faint
+      outline-none transition focus:border-accent/60 focus:ring-2 focus:ring-accent/20;
+  }
+  .label { @apply mb-1.5 block text-xs font-medium text-muted; }
+  .chip { @apply inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium; }
+  .h-section { @apply font-display text-sm font-semibold tracking-wide text-fg; }
+  .kbd { @apply rounded border border-line bg-elevated px-1.5 py-0.5 font-mono text-[10px] text-muted; }
+}
+
+/* Rich text (notes editor + rendered notes) */
+.prose-lifeos { @apply prose prose-sm max-w-none dark:prose-invert prose-headings:font-display prose-a:text-accent prose-code:before:content-none prose-code:after:content-none; }
+.prose-lifeos code { @apply rounded bg-elevated px-1 py-0.5 text-[0.85em]; }
+.prose-lifeos pre code { @apply bg-transparent p-0; }
+.ProseMirror { outline: none; min-height: 320px; }
+.ProseMirror p.is-editor-empty:first-child::before { content: attr(data-placeholder); float: left; height: 0; pointer-events: none; color: rgb(var(--faint)); }
+.ProseMirror ul[data-type='taskList'] { list-style: none; padding-left: 0.2rem; }
+.ProseMirror ul[data-type='taskList'] li { display: flex; gap: 0.5rem; align-items: flex-start; }
+.ProseMirror ul[data-type='taskList'] li > label { margin-top: 0.3rem; }
+.ProseMirror ul[data-type='taskList'] li > div { flex: 1; }
+.ProseMirror mark { background: rgb(var(--warn) / 0.35); color: inherit; border-radius: 3px; padding: 0 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,43 @@
+# Production-style stack: PostgreSQL + web (API + UI) + background worker.
+#   cp backend/.env.example backend/.env   (fill DJANGO_SECRET_KEY, ANTHROPIC_API_KEY, …)
+#   docker compose up -d --build
+#   docker compose exec web python manage.py createsuperuser   (optional, for /admin)
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: lifeos
+      POSTGRES_USER: lifeos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lifeos-change-me}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lifeos"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+  web:
+    build: .
+    env_file: backend/.env
+    environment:
+      DATABASE_URL: postgres://lifeos:${POSTGRES_PASSWORD:-lifeos-change-me}@db:5432/lifeos
+      AGENT_INLINE_WORKER: "false"
+    ports: ["8000:8000"]
+    volumes: [media:/app/media]
+    depends_on: { db: { condition: service_healthy } }
+    restart: unless-stopped
+
+  worker:
+    build: .
+    command: python manage.py run_worker
+    env_file: backend/.env
+    environment:
+      DATABASE_URL: postgres://lifeos:${POSTGRES_PASSWORD:-lifeos-change-me}@db:5432/lifeos
+      AGENT_INLINE_WORKER: "false"
+    volumes: [media:/app/media]
+    depends_on: { db: { condition: service_healthy } }
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  media:
