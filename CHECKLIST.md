@@ -7,7 +7,7 @@ Status as delivered. ✅ done and tested · 🟡 implemented but not verified ag
 - ✅ Normalized schema: User, UserProfile, UserSettings, Task, SubTask, TaskHistory, Category, Tag, Project, ProjectMilestone, Goal, GoalMilestone, Habit, HabitLog, Subject, StudySession, Assignment, Exam, RevisionPlanItem, CalendarEvent, Note, Attachment, JournalEntry, Notification, ActivityLog, Conversation, Message, AIAgentJob, AgentExecutionStep, AIActionLog, ApprovalRequest, UserMemory, ExternalIntegration, WorkerHeartbeat. Indexes, constraints and timestamps included.
 - ✅ JWT auth (register, login, refresh rotation), password validation and hashing, protected routes, rate limits
 - ✅ Dark-first design system (navy, charcoal, cyan, violet), light and system themes, responsive layout, collapsible sidebar, mobile drawer
-- ✅ Dashboard with all required widgets, customizable (show, hide, reorder), ARIA entry point
+- ✅ Dashboard with all required widgets, customizable (show, hide, reorder), Raichu entry point
 
 ## Phase 2: Tasks, calendar, categories, scheduling
 - ✅ Task CRUD with every required field, subtasks, tags, categories, reminders, recurrence, duplication, bulk actions, completion history, overdue detection, CSV export
@@ -25,7 +25,7 @@ Status as delivered. ✅ done and tested · 🟡 implemented but not verified ag
 - ✅ Journal with mood tracking and reflection prompts
 - ✅ Analytics with defined metrics, charts, heatmap and CSV export
 
-## Phase 5: ARIA conversational interface, AI integration, tool calling
+## Phase 5: Raichu conversational interface, AI integration, tool calling
 - ✅ Modular provider layer (Anthropic default, OpenAI-compatible alternative)
 - ✅ 45+ tools bound to real backend operations, with validation through the same serializers as the UI
 - ✅ Streaming SSE chat, conversation management, attachments, voice input (EN and Bangla), Markdown, tool cards
@@ -42,17 +42,17 @@ Status as delivered. ✅ done and tested · 🟡 implemented but not verified ag
 ## Phase 7: Integrations, notifications, automation
 - ✅ Notifications: task reminders, deadlines, assignments, calendar, exams, study, habits, daily briefing, weekly summary; per-type preferences; browser notifications
 - 🟡 Google OAuth (Calendar import, Gmail search and send-with-approval, Drive search, Tasks import) with encrypted tokens
-- 🟡 Tavily web search for ARIA research
+- 🟡 Tavily web search for Raichu research
 
 ## Phase 8: Testing, security, optimization, deployment
-- ✅ 42 backend tests (auth, isolation, every module, ARIA tools, approvals, revert, Agent Mode)
+- ✅ 42 backend tests (auth, isolation, every module, Raichu tools, approvals, revert, Agent Mode)
 - ✅ Browser end-to-end runs (headless Chrome): every page loads with no console errors; 24 interactive flows pass
 - ✅ `check --deploy` clean apart from optional HSTS preload settings
 - ✅ Dockerfile, docker-compose (PostgreSQL + web + worker), setup and run scripts, backup command, deployment guide
 
 ## Phase 9: Mobile & easy setup
 - ✅ Installable PWA: manifest, icons, service worker (app shell offline, API never cached), install button
-- ✅ Mobile UI: bottom navigation with ARIA button, quick-create button, safe-area support, phone-sized layouts
+- ✅ Mobile UI: bottom navigation with Raichu button, quick-create button, safe-area support, phone-sized layouts
 - ✅ Android app (Capacitor 9): first-launch server connect screen, back button, status bar, local notifications, app icons and splash
 - ✅ Settings → Connect your phone: LAN addresses and QR code, install guides
 - ✅ One-click launcher `LIFE-OS.bat` / `LIFE-OS.command`: auto setup, updates, phone access, clean shutdown (tested from a fresh copy)

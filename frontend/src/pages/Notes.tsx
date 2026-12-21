@@ -46,12 +46,12 @@ function NotesView() {
           <Button variant="primary" size="icon" className="h-9 w-9" onClick={create} aria-label="New note"><Plus className="h-4 w-4" /></Button>
         </div>
         <div className="flex flex-wrap gap-1.5">
-          {(['all', 'pinned', 'favorite', 'ai'] as const).map((f) => <button key={f} onClick={() => setFilter(f)} className={cn('chip py-1', filter === f ? 'bg-accent/15 text-accent' : 'bg-elevated text-muted')}>{{ all: 'All', pinned: 'Pinned', favorite: 'Favorites', ai: 'By ARIA' }[f]}</button>)}
+          {(['all', 'pinned', 'favorite', 'ai'] as const).map((f) => <button key={f} onClick={() => setFilter(f)} className={cn('chip py-1', filter === f ? 'bg-accent/15 text-accent' : 'bg-elevated text-muted')}>{{ all: 'All', pinned: 'Pinned', favorite: 'Favorites', ai: 'By Raichu' }[f]}</button>)}
           {allTags.length > 0 && <Select value={tag} onChange={(e) => setTag(e.target.value)} className="h-7 w-auto py-0 text-xs"><option value="">Any tag</option>{allTags.map((t) => <option key={t}>{t}</option>)}</Select>}
         </div>
         <Card className="max-h-[70vh] overflow-y-auto p-1.5">
           {list.isLoading && <Loading />}
-          {!list.isLoading && items.length === 0 && <Empty icon={<FileText className="h-6 w-6" />} title="No notes" text="Capture ideas, lecture notes and research. ARIA can save its answers here too." action={<Button variant="subtle" onClick={create}>New note</Button>} />}
+          {!list.isLoading && items.length === 0 && <Empty icon={<FileText className="h-6 w-6" />} title="No notes" text="Capture ideas, lecture notes and research. Raichu can save its answers here too." action={<Button variant="subtle" onClick={create}>New note</Button>} />}
           {items.map((n) => (
             <button key={n.id} onClick={() => open(n.id)} className={cn('block w-full rounded-lg px-3 py-2.5 text-left transition', openId === n.id ? 'bg-accent/10' : 'hover:bg-elevated')}>
               <div className="flex items-center gap-1.5">
@@ -128,7 +128,7 @@ function NoteEditor({ id, onClose }: { id: number; onClose: () => void }) {
         <div className="ml-auto flex items-center gap-0.5">
           <Button size="icon" variant="ghost" title="Pin" onClick={() => setMeta({ pinned: !n.pinned })}><Pin className={cn('h-4 w-4', n.pinned && 'text-accent')} /></Button>
           <Button size="icon" variant="ghost" title="Favorite" onClick={() => setMeta({ favorite: !n.favorite })}><Star className={cn('h-4 w-4', n.favorite && 'fill-warn text-warn')} /></Button>
-          <Button size="icon" variant="ghost" title="Ask ARIA about this note" onClick={() => nav('/aria', { state: { prompt: `Summarize my note "${n.title}" (note id ${n.id}) and suggest how to organize it.` } })}><Sparkles className="h-4 w-4" /></Button>
+          <Button size="icon" variant="ghost" title="Ask Raichu about this note" onClick={() => nav('/aria', { state: { prompt: `Summarize my note "${n.title}" (note id ${n.id}) and suggest how to organize it.` } })}><Sparkles className="h-4 w-4" /></Button>
           <label className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-muted hover:bg-elevated hover:text-fg" title="Attach file">
             {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Paperclip className="h-4 w-4" />}<input type="file" multiple className="hidden" onChange={(e) => { upload(e.target.files); e.target.value = '' }} />
           </label>
@@ -137,7 +137,7 @@ function NoteEditor({ id, onClose }: { id: number; onClose: () => void }) {
         </div>
       </div>
       <div className="flex-1 px-5 py-4">
-        {n.created_by_ai && <div className="mb-2 flex items-center gap-1 text-xs text-violet"><Sparkles className="h-3 w-3" />Created by ARIA</div>}
+        {n.created_by_ai && <div className="mb-2 flex items-center gap-1 text-xs text-violet"><Sparkles className="h-3 w-3" />Created by Raichu</div>}
         <input value={title} onChange={(e) => { setTitle(e.target.value); setState('dirty') }} placeholder="Title" className="w-full bg-transparent font-display text-2xl font-semibold outline-none placeholder:text-faint" />
         <div className="mt-2 grid gap-2 sm:grid-cols-3">
           <Input value={tags} onChange={(e) => { setTags(e.target.value); setState('dirty') }} placeholder="tags, comma separated" className="h-8 text-xs" />

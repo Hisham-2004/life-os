@@ -151,7 +151,7 @@ function Planner({ subjects }: { subjects: Subject[] }) {
       <Card>
         <CardHeader title="Planned sessions" icon={<CalendarClock className="h-4 w-4" />} action={<Button size="sm" variant="primary" icon={<Plus className="h-3.5 w-3.5" />} onClick={() => setEdit({ subject: '', title: '', target: '', scheduled_start: toLocalInput(new Date(Date.now() + 3600e3).toISOString()), planned_minutes: 60 })}>Plan session</Button>} />
         <div className="space-y-1 px-3 pb-3">
-          {planned.length === 0 && <Empty title="No planned sessions" text="Plan a session or ask ARIA to build a study plan around your free time." />}
+          {planned.length === 0 && <Empty title="No planned sessions" text="Plan a session or ask Raichu to build a study plan around your free time." />}
           {planned.map((s) => {
             const late = s.scheduled_start && new Date(s.scheduled_start) < now
             return (

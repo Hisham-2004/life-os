@@ -538,5 +538,5 @@ def global_search(request):
         res.append({"type": "habit", "id": h.id, "title": h.name, "subtitle": "Habit", "link": "/habits"})
     from aria.models import Conversation
     for c in Conversation.objects.filter(user=u, title__icontains=q)[:5]:
-        res.append({"type": "conversation", "id": c.id, "title": c.title, "subtitle": "ARIA chat", "link": f"/aria/{c.id}"})
+        res.append({"type": "conversation", "id": c.id, "title": c.title, "subtitle": "Raichu chat", "link": f"/aria/{c.id}"})
     return Response({"results": res})

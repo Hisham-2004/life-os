@@ -1,4 +1,4 @@
-"""ARIA conversation engine: builds context, streams the model, runs tools, persists every turn."""
+"""Raichu conversation engine: builds context, streams the model, runs tools, persists every turn."""
 import base64
 import json
 import logging
@@ -46,7 +46,7 @@ def system_prompt(user, extra=""):
         "subjects": pm.Subject.objects.filter(user=user, archived=False).count(),
     }
 
-    return f"""You are ARIA, the AI personal assistant and operational layer of LIFE OS — {name}'s personal life operating system.
+    return f"""You are Raichu, the AI personal assistant and operational layer of LIFE OS — {name}'s personal life operating system.
 You help manage tasks, academics, projects, goals, habits, calendar, notes and journal, and you act on the user's real data through tools.
 
 Current local date/time: {now.strftime('%A, %d %B %Y, %H:%M')} ({timezone.get_current_timezone_name()}). Interpret relative dates ("tomorrow", "next week", "আগামীকাল") from this. Pass datetimes as local ISO (YYYY-MM-DDTHH:MM).
@@ -147,7 +147,7 @@ def continue_conversation(user, conversation, extra_system="", ctx=None, max_rou
         provider = get_provider()
     except ProviderNotConfigured as e:
         msg = am.Message.objects.create(conversation=conversation, role="assistant", kind="notice",
-                                        text=f"⚠️ ARIA's AI provider is not configured: {e}. Add your API key to backend/.env and restart the server. Everything else in LIFE OS works without it.")
+                                        text=f"⚠️ Raichu's AI provider is not configured: {e}. Add your API key to backend/.env and restart the server. Everything else in LIFE OS works without it.")
         yield {"type": "error", "error": msg.text, "message_id": msg.id}
         return
 

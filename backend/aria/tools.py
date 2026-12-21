@@ -1,9 +1,9 @@
-"""ARIA tool registry: JSON-schema function definitions bound to real backend operations.
+"""Raichu tool registry: JSON-schema function definitions bound to real backend operations.
 
 Permission levels (see spec §18):
   1 = automatic (read, plan, draft, non-destructive create/update — updates are revertible from Action History)
   2 = needs explicit user approval (permanent deletion, sending email, changing existing calendar commitments, external writes)
-  3 = restricted (never executed by ARIA)
+  3 = restricted (never executed by Raichu)
 """
 import json
 import re
@@ -129,7 +129,7 @@ def _record_created(ctx, kind, obj_id):
 
 
 def md_to_html(md: str) -> str:
-    """Small markdown→HTML conversion for notes ARIA writes (headings, lists, bold/italic, code, paragraphs)."""
+    """Small markdown→HTML conversion for notes Raichu writes (headings, lists, bold/italic, code, paragraphs)."""
     from html import escape
     lines, out, in_ul, in_ol, in_code = (md or "").splitlines(), [], False, False, False
 
@@ -303,7 +303,7 @@ def _task_payload(ctx, kw):
 @tool("create_task", "Create a task. Use the user's local time for dates. Set reminder_at to create a reminder notification.", TASK_FIELDS, required=["title"])
 def create_task(ctx, **kw):
     task = _validated_save(ps.TaskSerializer, ctx, _task_payload(ctx, kw), created_by_ai=True)
-    services.log_activity(ctx.user, "created", "task", f"ARIA created task “{task.title}”", task.id, actor="aria")
+    services.log_activity(ctx.user, "created", "task", f"Raichu created task “{task.title}”", task.id, actor="aria")
     _record_created(ctx, "task", task.id)
     return {"created": task_brief(task), "_undo": {"model": "task", "id": task.id, "created": True}}
 
@@ -318,7 +318,7 @@ def create_tasks_bulk(ctx, tasks):
             t = _validated_save(ps.TaskSerializer, ctx, _task_payload(ctx, item), created_by_ai=True)
             created.append(t)
             _record_created(ctx, "task", t.id)
-    services.log_activity(ctx.user, "created", "task", f"ARIA created {len(created)} tasks", actor="aria")
+    services.log_activity(ctx.user, "created", "task", f"Raichu created {len(created)} tasks", actor="aria")
     return {"created_count": len(created), "tasks": [{"id": t.id, "title": t.title, "deadline": _fmt_dt(t.deadline)} for t in created],
             "_undo": {"model": "task", "ids": [t.id for t in created], "created": True}}
 
@@ -334,7 +334,7 @@ def update_task(ctx, task_id, **kw):
     task = _validated_save(ps.TaskSerializer, ctx, _task_payload(ctx, kw), instance=task, partial=True)
     if was != "completed" and task.status == "completed":
         services.spawn_next_recurrence(task)
-    services.log_activity(ctx.user, "updated", "task", f"ARIA updated task “{task.title}”", task.id, actor="aria")
+    services.log_activity(ctx.user, "updated", "task", f"Raichu updated task “{task.title}”", task.id, actor="aria")
     return {"updated": task_brief(task), "_undo": {"model": "task", "id": task.id, "before": before}}
 
 
@@ -347,7 +347,7 @@ def complete_task(ctx, task_id, actual_minutes=None):
         data["actual_minutes"] = actual_minutes
     task = _validated_save(ps.TaskSerializer, ctx, data, instance=task, partial=True)
     nxt = services.spawn_next_recurrence(task)
-    services.log_activity(ctx.user, "completed", "task", f"ARIA completed task “{task.title}”", task.id, actor="aria")
+    services.log_activity(ctx.user, "completed", "task", f"Raichu completed task “{task.title}”", task.id, actor="aria")
     return {"completed": task_brief(task), "next_occurrence_id": nxt.id if nxt else None, "_undo": {"model": "task", "id": task.id, "before": before}}
 
 
@@ -376,7 +376,7 @@ def reschedule_tasks(ctx, task_ids=None, shift_days=None, new_deadlines=None):
                 changes.append({"id": t.id, "title": t.title, "deadline": _fmt_dt(t.deadline)})
         else:
             raise ToolError("Provide new_deadlines, or task_ids with shift_days")
-    services.log_activity(ctx.user, "rescheduled", "task", f"ARIA rescheduled {len(changes)} task(s)", actor="aria")
+    services.log_activity(ctx.user, "rescheduled", "task", f"Raichu rescheduled {len(changes)} task(s)", actor="aria")
     return {"rescheduled": changes, "_undo": {"model": "task", "bulk_before": before}}
 
 
@@ -386,7 +386,7 @@ def delete_task(ctx, task_id, reason=None):
     task = _get(pm.Task, ctx, task_id, "Task")
     title = task.title
     task.delete()
-    services.log_activity(ctx.user, "deleted", "task", f"ARIA deleted task “{title}” (approved)", task_id, actor="aria")
+    services.log_activity(ctx.user, "deleted", "task", f"Raichu deleted task “{title}” (approved)", task_id, actor="aria")
     return {"deleted": title}
 
 
@@ -419,7 +419,7 @@ def create_project(ctx, **kw):
         data["category"] = _resolve_category(ctx, kw["category"], "project")
     data["milestones"] = [{"title": m["title"], "due_date": m.get("due_date"), "completed": False} for m in (kw.get("milestones") or [])]
     p = _validated_save(ps.ProjectSerializer, ctx, data)
-    services.log_activity(ctx.user, "created", "project", f"ARIA created project “{p.title}”", p.id, actor="aria")
+    services.log_activity(ctx.user, "created", "project", f"Raichu created project “{p.title}”", p.id, actor="aria")
     _record_created(ctx, "project", p.id)
     return {"created": {"id": p.id, "title": p.title, "milestones": [m.title for m in p.milestones.all()]}, "_undo": {"model": "project", "id": p.id, "created": True}}
 
@@ -461,7 +461,7 @@ def create_goal(ctx, **kw):
     data = {k: kw[k] for k in ("title", "description", "kind", "target_date") if kw.get(k)}
     data["milestones"] = [{"title": m["title"], "due_date": m.get("due_date"), "completed": False} for m in (kw.get("milestones") or [])]
     g = _validated_save(ps.GoalSerializer, ctx, data)
-    services.log_activity(ctx.user, "created", "goal", f"ARIA created goal “{g.title}”", g.id, actor="aria")
+    services.log_activity(ctx.user, "created", "goal", f"Raichu created goal “{g.title}”", g.id, actor="aria")
     _record_created(ctx, "goal", g.id)
     return {"created": {"id": g.id, "title": g.title}, "_undo": {"model": "goal", "id": g.id, "created": True}}
 
@@ -492,7 +492,7 @@ def create_habit(ctx, **kw):
     if kw.get("goal_id"):
         data["goal"] = kw["goal_id"]
     h = _validated_save(ps.HabitSerializer, ctx, data)
-    services.log_activity(ctx.user, "created", "habit", f"ARIA created habit “{h.name}”", h.id, actor="aria")
+    services.log_activity(ctx.user, "created", "habit", f"Raichu created habit “{h.name}”", h.id, actor="aria")
     _record_created(ctx, "habit", h.id)
     return {"created": {"id": h.id, "name": h.name}, "_undo": {"model": "habit", "id": h.id, "created": True}}
 
@@ -610,7 +610,7 @@ def create_calendar_event(ctx, allow_conflict=False, **kw):
         return {"created": False, "conflicts": [{"title": c["title"], "start": _fmt_dt(c["start"]), "end": _fmt_dt(c["end"]), "type": c["type"]} for c in conflicts],
                 "alternative_slots": [{"start": _fmt_dt(s["start"]), "end": _fmt_dt(s["end"])} for s in slots]}
     ev = _validated_save(ps.CalendarEventSerializer, ctx, {k: v for k, v in kw.items() if v is not None})
-    services.log_activity(ctx.user, "created", "event", f"ARIA created event “{ev.title}”", ev.id, actor="aria")
+    services.log_activity(ctx.user, "created", "event", f"Raichu created event “{ev.title}”", ev.id, actor="aria")
     _record_created(ctx, "event", ev.id)
     return {"created": {"id": ev.id, "title": ev.title, "start": _fmt_dt(ev.start), "end": _fmt_dt(ev.end)}, "_undo": {"model": "event", "id": ev.id, "created": True}}
 
@@ -680,7 +680,7 @@ def create_note(ctx, title, content_markdown, tags=None, category=None, project_
     if subject_id:
         data["subject"] = subject_id
     n = _validated_save(ps.NoteSerializer, ctx, data, created_by_ai=True)
-    services.log_activity(ctx.user, "created", "note", f"ARIA created note “{n.title}”", n.id, actor="aria")
+    services.log_activity(ctx.user, "created", "note", f"Raichu created note “{n.title}”", n.id, actor="aria")
     _record_created(ctx, "note", n.id)
     return {"created": {"id": n.id, "title": n.title}, "_undo": {"model": "note", "id": n.id, "created": True}}
 
@@ -739,7 +739,7 @@ def save_memory(ctx, content, category="other", user_requested=False):
             "_undo": {"model": "memory", "id": mem.id, "created": True}}
 
 
-@tool("list_memories", "List what ARIA remembers about the user.", {})
+@tool("list_memories", "List what Raichu remembers about the user.", {})
 def list_memories(ctx):
     return {"enabled": ctx.user.settings.memory_enabled,
             "memories": [{"id": m.id, "content": m.content, "category": m.category, "status": m.status} for m in am.UserMemory.objects.filter(user=ctx.user)]}
@@ -798,8 +798,8 @@ def drive_search(ctx, query, max_results=10):
     return ds(ctx.user, query, int(max_results or 10))
 
 
-# Restricted capabilities are declared so ARIA can explain the refusal clearly.
-@tool("make_payment", "Financial transactions (payments, transfers, purchases). RESTRICTED: ARIA can never perform these.", {"description": S}, level=3)
+# Restricted capabilities are declared so Raichu can explain the refusal clearly.
+@tool("make_payment", "Financial transactions (payments, transfers, purchases). RESTRICTED: Raichu can never perform these.", {"description": S}, level=3)
 def make_payment(ctx, **kw):
     raise ToolError("Restricted")
 

@@ -16,7 +16,7 @@ import { Button, Modal, useClickOutside } from './ui'
 
 const NAV: { to: string; label: string; icon: ReactNode; key?: string; section?: string; match?: string[] }[] = [
   { to: '/', label: 'Home', icon: <LayoutDashboard />, key: 'd' },
-  { to: '/aria', label: 'ARIA', icon: <Sparkles />, key: 'a', match: ['/aria', '/agent', '/approvals'] },
+  { to: '/aria', label: 'Raichu', icon: <Sparkles />, key: 'a', match: ['/aria', '/agent', '/approvals'] },
   { to: '/tasks', label: 'Tasks', icon: <CheckSquare />, key: 't', section: 'Plan' },
   { to: '/calendar', label: 'Calendar', icon: <CalendarDays />, key: 'c' },
   { to: '/projects', label: 'Projects', icon: <FolderKanban />, key: 'p' },
@@ -139,7 +139,7 @@ export default function Layout() {
       <QuickCreate open={quickOpen} onClose={() => setQuickOpen(false)} />
       <Modal open={helpOpen} onClose={() => setHelpOpen(false)} title="Keyboard shortcuts" size="sm">
         <div className="space-y-2 text-sm">
-          {[['Ctrl / ⌘ + K', 'Search & commands'], ['/', 'Search'], ['Q', 'Quick create'], ['Ctrl / ⌘ + J', 'Open ARIA'], ['?', 'This help'],
+          {[['Ctrl / ⌘ + K', 'Search & commands'], ['/', 'Search'], ['Q', 'Quick create'], ['Ctrl / ⌘ + J', 'Open Raichu'], ['?', 'This help'],
             ...[...NAV, SETTINGS_NAV].filter((n) => n.key).map((n) => [`G then ${n.key!.toUpperCase()}`, `Go to ${n.label}`])].map(([k, v]) => (
             <div key={k} className="flex items-center justify-between"><span className="text-muted">{v}</span><span className="kbd">{k}</span></div>
           ))}
@@ -250,7 +250,7 @@ function InstallButton() {
 const MOBILE_NAV = [
   { to: '/', label: 'Home', icon: <LayoutDashboard className="h-5 w-5" /> },
   { to: '/tasks', label: 'Tasks', icon: <CheckSquare className="h-5 w-5" /> },
-  { to: '/aria', label: 'ARIA', icon: <Sparkles className="h-5 w-5" />, center: true },
+  { to: '/aria', label: 'Raichu', icon: <Sparkles className="h-5 w-5" />, center: true },
   { to: '/calendar', label: 'Calendar', icon: <CalendarDays className="h-5 w-5" /> },
 ]
 
@@ -262,7 +262,7 @@ function MobileNav({ onCreate, onMore, pending }: { onCreate: () => void; onMore
       <div className="relative mx-auto flex h-16 max-w-lg items-stretch">
         {MOBILE_NAV.slice(0, 2).map((n) => <MobileNavItem key={n.to} {...n} />)}
         <div className="flex flex-1 items-center justify-center">
-          <NavLink to="/aria" className={({ isActive }) => cn('flex h-12 w-12 -translate-y-3 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-violet text-slate-950 shadow-glow transition active:scale-95', isActive && 'ring-2 ring-fg/40')} aria-label="ARIA">
+          <NavLink to="/aria" className={({ isActive }) => cn('flex h-12 w-12 -translate-y-3 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-violet text-slate-950 shadow-glow transition active:scale-95', isActive && 'ring-2 ring-fg/40')} aria-label="Raichu">
             <Sparkles className="h-6 w-6" />
           </NavLink>
         </div>

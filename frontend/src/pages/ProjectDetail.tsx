@@ -53,7 +53,7 @@ export default function ProjectDetail() {
       <PageHeader title={<span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full" style={{ background: pr.color }} />{pr.title}</span>} subtitle={pr.description}
         actions={<>
           <span className={cn('chip py-1', STATUS_CLS[pr.status])}>{PROJECT_STATUS[pr.status]}</span>
-          <Button size="sm" variant="ghost" icon={<Sparkles className="h-3.5 w-3.5" />} onClick={() => nav('/aria', { state: { prompt: `Review my project "${pr.title}" (id ${pr.id}): identify blockers, suggest improvements and propose next tasks.` } })}>Ask ARIA</Button>
+          <Button size="sm" variant="ghost" icon={<Sparkles className="h-3.5 w-3.5" />} onClick={() => nav('/aria', { state: { prompt: `Review my project "${pr.title}" (id ${pr.id}): identify blockers, suggest improvements and propose next tasks.` } })}>Ask Raichu</Button>
           <Button size="sm" icon={<Pencil className="h-3.5 w-3.5" />} onClick={() => setEditing(true)}>Edit</Button>
           <Button size="icon" variant="ghost" onClick={() => setConfirm(true)} aria-label="Delete project"><Trash2 className="h-4 w-4" /></Button>
         </>} />
@@ -63,7 +63,7 @@ export default function ProjectDetail() {
           {tab === 'tasks' && (
             <Card>
               <CardHeader title="Tasks" action={<Button size="sm" variant="primary" icon={<Plus className="h-3.5 w-3.5" />} onClick={() => setNewTask(true)}>Add task</Button>} />
-              {tasks.isLoading ? <Loading /> : (tasks.data ?? []).length === 0 ? <Empty title="No tasks yet" text="Break this project into tasks, or ask ARIA to generate them." /> : (
+              {tasks.isLoading ? <Loading /> : (tasks.data ?? []).length === 0 ? <Empty title="No tasks yet" text="Break this project into tasks, or ask Raichu to generate them." /> : (
                 <ul className="divide-y divide-line/50">{[...open, ...done].map((t) => <TaskRow key={t.id} t={t} onToggle={() => toggle(t)} onOpen={() => setTask(t)} />)}</ul>
               )}
             </Card>

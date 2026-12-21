@@ -67,9 +67,9 @@ export default function Dashboard() {
       <form onSubmit={(e) => { e.preventDefault(); if (ask.trim()) nav('/aria', { state: { prompt: ask.trim() } }) }}
         className="card flex items-center gap-3 p-2 pl-4 transition focus-within:ring-2 focus-within:ring-accent/30">
         <Sparkles className="h-5 w-5 shrink-0 text-accent" />
-        <input value={ask} onChange={(e) => setAsk(e.target.value)} placeholder="Ask ARIA — plan my day, আজকের কাজ সাজাও…"
+        <input value={ask} onChange={(e) => setAsk(e.target.value)} placeholder="Ask Raichu — plan my day, আজকের কাজ সাজাও…"
           className="h-10 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-faint" />
-        <Button variant="primary" type="submit" size="sm" disabled={!ask.trim()} aria-label="Ask ARIA"><ArrowUp className="h-4 w-4" /></Button>
+        <Button variant="primary" type="submit" size="sm" disabled={!ask.trim()} aria-label="Ask Raichu"><ArrowUp className="h-4 w-4" /></Button>
       </form>
 
       {isNew && <Welcome />}
@@ -166,7 +166,7 @@ function TodayCard({ schedule, overdue }: { schedule: any[]; overdue: Task[] }) 
         </div>
       )}
       {schedule.length === 0 && overdue.length === 0 && (
-        <div className="px-4 py-8 text-center text-sm text-muted">Nothing planned for today. Add a task above, or ask ARIA to plan your day.</div>
+        <div className="px-4 py-8 text-center text-sm text-muted">Nothing planned for today. Add a task above, or ask Raichu to plan your day.</div>
       )}
       {schedule.length > 0 && overdue.length > 0 && <div className="px-2 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-faint">Schedule</div>}
       {schedule.map((s) => {
@@ -314,7 +314,7 @@ function Suggestions({ rule }: { rule: { kind: string; text: string; link: strin
   return (
     <Section title="Suggestions" icon={<Lightbulb className="h-4 w-4" />}
       action={ai.data?.available && <button onClick={refresh} className="text-faint hover:text-fg" aria-label="Refresh suggestions"><RefreshCw className={cn('h-3.5 w-3.5', ai.isFetching && 'animate-spin')} /></button>}>
-      {items.length === 0 && <div className="px-3 py-5 text-center text-sm text-muted">{ai.isLoading ? 'ARIA is thinking…' : "You're on track. ✨"}</div>}
+      {items.length === 0 && <div className="px-3 py-5 text-center text-sm text-muted">{ai.isLoading ? 'Raichu is thinking…' : "You're on track. ✨"}</div>}
       {items.map((s, i) => (
         <button key={i} onClick={() => s.link && nav(s.link)} className="flex w-full gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm hover:bg-elevated">
           {s.ai ? <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-violet" /> : <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />}
@@ -331,7 +331,7 @@ function Welcome() {
     { icon: <CheckCircle2 className="h-5 w-5" />, title: 'Add your first task', text: 'Use the Today box below or the + button.', to: '/tasks' },
     { icon: <GraduationCap className="h-5 w-5" />, title: 'Add your subjects', text: 'Track classes, exams and study time.', to: '/study' },
     { icon: <Repeat className="h-5 w-5" />, title: 'Start a habit', text: 'Small daily wins build streaks.', to: '/habits' },
-    { icon: <Sparkles className="h-5 w-5" />, title: 'Talk to ARIA', text: 'Ask it to plan your week.', to: '/aria' },
+    { icon: <Sparkles className="h-5 w-5" />, title: 'Talk to Raichu', text: 'Ask it to plan your week.', to: '/aria' },
   ]
   return (
     <Card className="p-5">

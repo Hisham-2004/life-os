@@ -1,4 +1,4 @@
-"""Single choke point for every ARIA action: permission check → validate → execute → verify → log."""
+"""Single choke point for every Raichu action: permission check → validate → execute → verify → log."""
 import json
 import logging
 import time
@@ -34,7 +34,7 @@ def execute_tool(ctx: ToolContext, name: str, tool_input: dict, approval: am.App
     if level == 3:
         am.AIActionLog.objects.create(user=ctx.user, tool_name=name, permission_level=3, tool_input=tool_input, outcome="denied",
                                       conversation=ctx.conversation, job=ctx.job, result={"error": "restricted"})
-        return False, {"error": "This action is restricted (Level 3). ARIA is never allowed to perform it. Tell the user they must do it themselves."}
+        return False, {"error": "This action is restricted (Level 3). Raichu is never allowed to perform it. Tell the user they must do it themselves."}
 
     if level == 2 and approval is None:
         summary = tool.summarize(tool_input, ctx.user) if tool.summarize else f"{name}: {json.dumps(tool_input)[:200]}"
@@ -44,7 +44,7 @@ def execute_tool(ctx: ToolContext, name: str, tool_input: dict, approval: am.App
         )
         am.AIActionLog.objects.create(user=ctx.user, tool_name=name, permission_level=2, tool_input=tool_input, outcome="pending_approval",
                                       conversation=ctx.conversation, job=ctx.job, approval=req)
-        pm.Notification.objects.create(user=ctx.user, kind="approval", title="ARIA needs your approval", body=summary[:300], link="/approvals")
+        pm.Notification.objects.create(user=ctx.user, kind="approval", title="Raichu needs your approval", body=summary[:300], link="/approvals")
         return True, {"status": "pending_approval", "approval_id": req.id, "summary": summary,
                       "note": "NOT executed yet. The user must approve it in the approval card / Approvals page. Do not claim it is done."}
 
@@ -101,7 +101,7 @@ def decide_approval(user, req: am.ApprovalRequest, approve: bool):
         req.status = "executed" if ok else "failed"
         req.result = payload
         req.save()
-        log_activity(user, "approved", "ai action", f"Approved ARIA action: {req.summary}"[:255], req.id)
+        log_activity(user, "approved", "ai action", f"Approved Raichu action: {req.summary}"[:255], req.id)
     if req.conversation_id:
         icon = "✅" if req.status == "executed" else ("❌" if req.status == "failed" else "🚫")
         verb = {"executed": "Approved and done", "failed": "Approved but failed", "rejected": "Rejected"}[req.status]
@@ -122,7 +122,7 @@ FK_FIELDS = {"project", "goal", "category"}
 
 
 def revert_action(user, action: am.AIActionLog):
-    """Undo a successful ARIA action using its stored undo record."""
+    """Undo a successful Raichu action using its stored undo record."""
     if action.outcome != "success" or not action.undo:
         raise ToolError("This action cannot be reverted.")
     u = action.undo
@@ -140,7 +140,7 @@ def revert_action(user, action: am.AIActionLog):
                 _restore(model, user, int(obj_id), before)
         action.outcome = "reverted"
         action.save(update_fields=["outcome"])
-    log_activity(user, "reverted", "ai action", f"Reverted ARIA action {action.tool_name}", action.id)
+    log_activity(user, "reverted", "ai action", f"Reverted Raichu action {action.tool_name}", action.id)
     return action
 
 

@@ -416,7 +416,7 @@ class Attachment(Owned):
     size = models.PositiveIntegerField(default=0)
     content_type = models.CharField(max_length=120, blank=True)
     note = models.ForeignKey(Note, null=True, blank=True, on_delete=models.CASCADE, related_name="attachments")
-    extracted_text = models.TextField(blank=True)  # used by ARIA for document understanding
+    extracted_text = models.TextField(blank=True)  # used by Raichu for document understanding
 
 
 class JournalEntry(Owned):
@@ -461,7 +461,7 @@ class Notification(Owned):
 
 
 class ActivityLog(Owned):
-    """User-facing recent-activity feed and audit trail for user and ARIA actions."""
+    """User-facing recent-activity feed and audit trail for user and Raichu actions."""
     actor = models.CharField(max_length=10, default="user")  # user | aria | system
     verb = models.CharField(max_length=40)  # created, updated, completed, deleted…
     object_type = models.CharField(max_length=40)

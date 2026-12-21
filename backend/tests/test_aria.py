@@ -1,4 +1,4 @@
-"""ARIA engine, tools, permissions, approvals, revert and Agent Mode — using a scripted provider (no network)."""
+"""Raichu engine, tools, permissions, approvals, revert and Agent Mode — using a scripted provider (no network)."""
 import json
 from datetime import timedelta
 

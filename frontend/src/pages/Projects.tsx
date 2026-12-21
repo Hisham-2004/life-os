@@ -21,7 +21,7 @@ export default function Projects() {
         actions={<Button variant="primary" icon={<Plus className="h-4 w-4" />} onClick={() => setCreating(true)}>New project</Button>} />
       <Tabs className="mb-4" value={status} onChange={setStatus} tabs={[{ value: 'current', label: 'Current' }, { value: 'completed', label: 'Completed' }, { value: 'archived', label: 'Archived' }, { value: 'all', label: 'All' }]} />
       {list.isLoading ? <Loading /> : items.length === 0 ? (
-        <Card><Empty icon={<FolderKanban className="h-6 w-6" />} title="No projects here" text="Create a project, or ask ARIA to turn an idea into a roadmap with tasks." action={<Button variant="subtle" onClick={() => setCreating(true)}>New project</Button>} /></Card>
+        <Card><Empty icon={<FolderKanban className="h-6 w-6" />} title="No projects here" text="Create a project, or ask Raichu to turn an idea into a roadmap with tasks." action={<Button variant="subtle" onClick={() => setCreating(true)}>New project</Button>} /></Card>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {items.map((p) => (

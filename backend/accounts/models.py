@@ -38,6 +38,6 @@ class UserSettings(models.Model):
     notify_calendar = models.BooleanField(default=True)
     daily_briefing = models.BooleanField(default=True)
     weekly_summary = models.BooleanField(default=True)
-    # Per-action-type overrides for ARIA permission levels, e.g. {"delete_task": 2}
+    # Per-action-type overrides for Raichu permission levels, e.g. {"delete_task": 2}
     ai_permission_overrides = models.JSONField(default=dict, blank=True)
     updated_at = models.DateTimeField(auto_now=True)

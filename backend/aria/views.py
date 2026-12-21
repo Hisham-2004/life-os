@@ -63,7 +63,7 @@ def _sse(gen):
 
 @api_view(["POST"])
 def chat(request):
-    """Streams ARIA's reply as Server-Sent Events. Body: {conversation?: id, message: str, attachments?: [ids]}"""
+    """Streams Raichu's reply as Server-Sent Events. Body: {conversation?: id, message: str, attachments?: [ids]}"""
     text = (request.data.get("message") or "").strip()
     if not text:
         raise ValidationError({"message": "Message is required."})
@@ -131,7 +131,7 @@ def ai_suggestions(request):
               'Reply as JSON: {"suggestions": [{"text": "...", "link": "/tasks|/calendar|/study|/habits|/goals|/projects"}]}')
     try:
         final = None
-        for kind, payload in provider.stream("You are ARIA, a concise productivity assistant. Output JSON only.", [{"role": "user", "content": [{"type": "text", "text": prompt}]}], [], max_tokens=600):
+        for kind, payload in provider.stream("You are Raichu, a concise productivity assistant. Output JSON only.", [{"role": "user", "content": [{"type": "text", "text": prompt}]}], [], max_tokens=600):
             if kind == "final":
                 final = payload
         raw = final.text.strip()

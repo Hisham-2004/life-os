@@ -23,7 +23,7 @@ export function CommandPalette({ open, onClose, nav, onCreate }: { open: boolean
     const go = (to: string) => () => { onClose(); navigate(to) }
     const list: Item[] = []
     const ql = q.trim().toLowerCase()
-    if (q.trim()) list.push({ id: 'ask', group: 'ARIA', title: `Ask ARIA: “${q.trim()}”`, icon: <Sparkles className="h-4 w-4" />, run: () => { onClose(); navigate('/aria', { state: { prompt: q.trim() } }) } })
+    if (q.trim()) list.push({ id: 'ask', group: 'Raichu', title: `Ask Raichu: “${q.trim()}”`, icon: <Sparkles className="h-4 w-4" />, run: () => { onClose(); navigate('/aria', { state: { prompt: q.trim() } }) } })
     for (const r of search.data?.results ?? []) {
       list.push({ id: `${r.type}-${r.id}`, group: 'Results', title: r.title, subtitle: `${r.type} · ${r.subtitle ?? ''}`, icon: r.type === 'note' ? <FileText className="h-4 w-4" /> : <Folder className="h-4 w-4" />, run: go(r.link) })
     }
@@ -48,7 +48,7 @@ export function CommandPalette({ open, onClose, nav, onCreate }: { open: boolean
       <div className="glass w-full max-w-xl animate-fade-in overflow-hidden rounded-2xl shadow-2xl">
         <div className="flex items-center gap-3 border-b border-line/60 px-4">
           <Search className="h-4 w-4 text-faint" />
-          <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} placeholder="Search tasks, notes, projects… or ask ARIA"
+          <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} placeholder="Search tasks, notes, projects… or ask Raichu"
             className="h-12 flex-1 bg-transparent text-sm outline-none placeholder:text-faint" />
           <span className="kbd">Esc</span>
         </div>

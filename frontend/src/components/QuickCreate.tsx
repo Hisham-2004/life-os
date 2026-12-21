@@ -81,7 +81,7 @@ export function QuickCreate({ open, onClose, initial = 'task' }: { open: boolean
     { value: 'task', label: <><CheckSquare className="h-3.5 w-3.5" />Task</> }, { value: 'note', label: <><FileText className="h-3.5 w-3.5" />Note</> },
     { value: 'event', label: <><CalendarDays className="h-3.5 w-3.5" />Event</> }, { value: 'study', label: <><GraduationCap className="h-3.5 w-3.5" />Study</> },
     { value: 'goal', label: <><Target className="h-3.5 w-3.5" />Goal</> }, { value: 'project', label: <><FolderKanban className="h-3.5 w-3.5" />Project</> },
-    { value: 'habit', label: <><Repeat className="h-3.5 w-3.5" />Habit</> }, { value: 'aria', label: <><Sparkles className="h-3.5 w-3.5" />Ask ARIA</> },
+    { value: 'habit', label: <><Repeat className="h-3.5 w-3.5" />Habit</> }, { value: 'aria', label: <><Sparkles className="h-3.5 w-3.5" />Ask Raichu</> },
   ]
   const placeholder = {
     task: 'e.g. Submit lab report tomorrow 9pm !high #uni @Portfolio', note: 'Note title', event: 'Event title', study: 'What will you study?',
@@ -90,7 +90,7 @@ export function QuickCreate({ open, onClose, initial = 'task' }: { open: boolean
 
   return (
     <Modal open={open} onClose={onClose} title="Quick create" size="lg"
-      footer={<><Button variant="ghost" onClick={onClose}>Cancel</Button><Button variant="primary" loading={busy} onClick={submit} disabled={!text.trim()}>{kind === 'aria' ? 'Send to ARIA' : 'Create'}</Button></>}>
+      footer={<><Button variant="ghost" onClick={onClose}>Cancel</Button><Button variant="primary" loading={busy} onClick={submit} disabled={!text.trim()}>{kind === 'aria' ? 'Send to Raichu' : 'Create'}</Button></>}>
       <Tabs tabs={tabs} value={kind} onChange={setKind} className="mb-4 w-full" />
       <Input autoFocus value={text} onChange={(e) => setText(e.target.value)} placeholder={placeholder} className="h-11 text-base"
         onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit() } }} />
@@ -139,7 +139,7 @@ export function QuickCreate({ open, onClose, initial = 'task' }: { open: boolean
           {a === 'weekly' && <Field label="Times per week"><Input type="number" min={1} max={7} value={b} onChange={(e) => setB(e.target.value)} /></Field>}
         </div>
       )}
-      {kind === 'aria' && <p className="mt-3 text-xs text-faint">ARIA understands English and Bangla and can create, update and organize items for you.</p>}
+      {kind === 'aria' && <p className="mt-3 text-xs text-faint">Raichu understands English and Bangla and can create, update and organize items for you.</p>}
     </Modal>
   )
 }

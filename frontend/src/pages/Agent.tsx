@@ -58,7 +58,7 @@ function JobList() {
   return (
     <div>
       <AriaTabs className="mb-4" />
-      <PageHeader title="Agent Mode" icon={<Workflow className="h-6 w-6" />} subtitle="Give ARIA a big goal. It plans it, sets up your tasks and schedule, then tracks your progress." />
+      <PageHeader title="Agent Mode" icon={<Workflow className="h-6 w-6" />} subtitle="Give Raichu a big goal. It plans it, sets up your tasks and schedule, then tracks your progress." />
       <WorkerBanner status={status.data} />
       <Card className="mb-6 p-4">
         <Textarea value={objective} onChange={(e) => setObjective(e.target.value)} placeholder="Describe the objective… e.g. “Learn Python in 30 days and track my progress”" className="min-h-[90px] text-base" />
@@ -151,7 +151,7 @@ function JobDetail({ id }: { id: number }) {
 
       <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
         <div className="space-y-4">
-          {j.status === 'planning' && !exec.length && <Card className="flex items-center gap-3 p-5 text-sm text-muted"><Loader2 className="h-4 w-4 animate-spin text-accent" />ARIA is analyzing your commitments and drafting a plan…</Card>}
+          {j.status === 'planning' && !exec.length && <Card className="flex items-center gap-3 p-5 text-sm text-muted"><Loader2 className="h-4 w-4 animate-spin text-accent" />Raichu is analyzing your commitments and drafting a plan…</Card>}
           {j.plan_summary && <Card><CardHeader title="Plan" /><div className="px-4 pb-4"><Markdown>{j.plan_summary}</Markdown></div></Card>}
           {exec.length > 0 && (
             <Card>

@@ -53,7 +53,7 @@ class UserMemory(models.Model):
 
     class Status(models.TextChoices):
         APPROVED = "approved", "Approved"
-        SUGGESTED = "suggested", "Suggested by ARIA (needs approval)"
+        SUGGESTED = "suggested", "Suggested by Raichu (needs approval)"
 
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="memories")
     content = models.TextField()
@@ -158,7 +158,7 @@ class ApprovalRequest(models.Model):
 
 
 class AIActionLog(models.Model):
-    """Complete history of every tool ARIA attempted, with enough data to revert updates."""
+    """Complete history of every tool Raichu attempted, with enough data to revert updates."""
     class Outcome(models.TextChoices):
         SUCCESS = "success", "Success"
         ERROR = "error", "Error"

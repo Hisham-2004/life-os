@@ -70,7 +70,7 @@ export function TaskDrawer({ task, open, onClose, defaults }: { task?: Task | nu
         <Button variant="primary" loading={create.isPending || update.isPending} onClick={save}>Save</Button>
       </>}>
       <div className="space-y-4">
-        {task?.created_by_ai && <div className="flex items-center gap-1.5 text-xs text-violet"><Sparkles className="h-3.5 w-3.5" />Created by ARIA</div>}
+        {task?.created_by_ai && <div className="flex items-center gap-1.5 text-xs text-violet"><Sparkles className="h-3.5 w-3.5" />Created by Raichu</div>}
         <Input value={f.title} onChange={set('title')} placeholder="Task title" className="h-11 text-base font-medium" autoFocus={!task} onKeyDown={(e) => e.key === 'Enter' && save()} />
         <Textarea value={f.description} onChange={set('description')} placeholder="Description, links, notes…" />
         <div className="grid grid-cols-2 gap-3">

@@ -1,7 +1,7 @@
 {
   "name": "LIFE OS",
   "short_name": "LIFE OS",
-  "description": "Your personal digital headquarters — tasks, studies, projects, goals, habits and notes with ARIA, your AI assistant.",
+  "description": "Your personal digital headquarters — tasks, studies, projects, goals, habits and notes with Raichu, your AI assistant.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -16,7 +16,7 @@
     { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Ask ARIA", "url": "/aria", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Ask Raichu", "url": "/aria", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Tasks", "url": "/tasks", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Focus timer", "url": "/study?tab=timer", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
   ]

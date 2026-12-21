@@ -35,7 +35,7 @@ lifeos.example.com {
     reverse_proxy 127.0.0.1:8000
 }
 ```
-The app trusts `X-Forwarded-Proto`, so secure cookies and redirects work behind the proxy. For ARIA's streaming replies, make sure the proxy doesn't buffer responses (Caddy doesn't; for nginx use `proxy_buffering off;` on `/api/aria/chat/`).
+The app trusts `X-Forwarded-Proto`, so secure cookies and redirects work behind the proxy. For Raichu's streaming replies, make sure the proxy doesn't buffer responses (Caddy doesn't; for nginx use `proxy_buffering off;` on `/api/aria/chat/`).
 
 **Hosting options:** any VPS (DigitalOcean, Hetzner, Lightsail…). On PaaS platforms like Render or Railway, deploy the Dockerfile as the web service, add a managed PostgreSQL and set `DATABASE_URL`, then add a second service using the same image with the command `python manage.py run_worker`.
 
@@ -125,7 +125,7 @@ Tag every release you deploy (`git tag v1.0.0 && git push --tags`) so rollbacks 
 ## Logging & health
 - Logs go to stdout (`docker compose logs web worker`); set the level with `LOG_LEVEL`.
 - Health check: `GET /api/health/` → `{"status":"ok"}`.
-- Every ARIA action is in the `AIActionLog` table (UI: Approvals & History), and user activity is in `ActivityLog`.
+- Every Raichu action is in the `AIActionLog` table (UI: Approvals & History), and user activity is in `ActivityLog`.
 - Admin panel: `/admin/` (create a superuser with `python manage.py createsuperuser`).
 
 ## Production checklist

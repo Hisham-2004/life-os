@@ -89,7 +89,7 @@ def setup():
                             f"CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173,http://localhost:{PORT},http://127.0.0.1:{PORT}")
         text = text.replace("FRONTEND_URL=http://localhost:5173", f"FRONTEND_URL=http://localhost:{PORT}")
         env.write_text(text, encoding="utf-8")
-        say("Created backend/.env  (add your ANTHROPIC_API_KEY there to enable ARIA)", "✓")
+        say("Created backend/.env  (add your ANTHROPIC_API_KEY there to enable Raichu)", "✓")
 
     say("Preparing database…")
     run([str(PY), "manage.py", "migrate", "--noinput"], cwd=BACKEND)

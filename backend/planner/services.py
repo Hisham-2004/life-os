@@ -1,4 +1,4 @@
-"""Business logic shared by REST views and ARIA tools: stats, analytics, scheduling helpers."""
+"""Business logic shared by REST views and Raichu tools: stats, analytics, scheduling helpers."""
 from collections import defaultdict
 from datetime import datetime, time, timedelta
 
@@ -198,7 +198,7 @@ def dashboard(user):
 
 
 def rule_based_suggestions(user):
-    """Deterministic suggestions computed from real data (ARIA adds LLM suggestions on demand)."""
+    """Deterministic suggestions computed from real data (Raichu adds LLM suggestions on demand)."""
     now = timezone.now()
     today = local_today()
     out = []

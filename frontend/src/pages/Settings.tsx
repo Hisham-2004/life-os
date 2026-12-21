@@ -13,7 +13,7 @@ import { ago, cn } from '../lib/utils'
 
 const TABS = [
   { v: 'profile', l: 'Profile', i: <User className="h-4 w-4" /> }, { v: 'appearance', l: 'Appearance', i: <Palette className="h-4 w-4" /> },
-  { v: 'aria', l: 'ARIA & permissions', i: <Sparkles className="h-4 w-4" /> }, { v: 'memory', l: 'Memory', i: <Brain className="h-4 w-4" /> },
+  { v: 'aria', l: 'Raichu & permissions', i: <Sparkles className="h-4 w-4" /> }, { v: 'memory', l: 'Memory', i: <Brain className="h-4 w-4" /> },
   { v: 'mobile', l: 'Connect your phone', i: <Smartphone className="h-4 w-4" /> },
   { v: 'integrations', l: 'Integrations', i: <Plug className="h-4 w-4" /> }, { v: 'notifications', l: 'Notifications', i: <Bell className="h-4 w-4" /> },
   { v: 'study', l: 'Study & focus', i: <SettingsIcon className="h-4 w-4" /> }, { v: 'data', l: 'Data & backup', i: <Database className="h-4 w-4" /> },
@@ -64,7 +64,7 @@ function Profile() {
     <Card className="p-5">
       <div className="mb-4 h-section">Profile</div>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field label="Display name" hint="How ARIA greets you"><Input value={f.display_name} onChange={(e) => setF({ ...f, display_name: e.target.value })} /></Field>
+        <Field label="Display name" hint="How Raichu greets you"><Input value={f.display_name} onChange={(e) => setF({ ...f, display_name: e.target.value })} /></Field>
         <Field label="Username"><Input value={user!.username} disabled /></Field>
         <Field label="First name"><Input value={f.first_name} onChange={(e) => setF({ ...f, first_name: e.target.value })} /></Field>
         <Field label="Last name"><Input value={f.last_name} onChange={(e) => setF({ ...f, last_name: e.target.value })} /></Field>
@@ -124,7 +124,7 @@ function AriaSettings() {
           </div>
         )}
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <Field label="ARIA reply language"><Select value={s.aria_language} onChange={(e) => set({ aria_language: e.target.value })}><option value="auto">Match my language (English / বাংলা)</option><option value="en">Always English</option><option value="bn">Always Bangla</option></Select></Field>
+          <Field label="Raichu reply language"><Select value={s.aria_language} onChange={(e) => set({ aria_language: e.target.value })}><option value="auto">Match my language (English / বাংলা)</option><option value="en">Always English</option><option value="bn">Always Bangla</option></Select></Field>
         </div>
       </Card>
       <Card>
@@ -164,13 +164,13 @@ function MemorySettings() {
     <>
       <Card className="p-5">
         <div className="flex items-start justify-between gap-4">
-          <div><div className="h-section">Personal memory</div><p className="mt-1 text-sm text-muted">ARIA uses approved memories as context in every conversation. Nothing from chats is stored automatically — ARIA can only suggest memories, which you approve here.</p></div>
+          <div><div className="h-section">Personal memory</div><p className="mt-1 text-sm text-muted">Raichu uses approved memories as context in every conversation. Nothing from chats is stored automatically — Raichu can only suggest memories, which you approve here.</p></div>
           <Toggle checked={s.memory_enabled} onChange={(v) => set({ memory_enabled: v })} label={s.memory_enabled ? 'On' : 'Off'} />
         </div>
       </Card>
       {suggested.length > 0 && (
         <Card>
-          <CardHeader title="Suggested by ARIA" subtitle="Approve to let ARIA remember these" />
+          <CardHeader title="Suggested by Raichu" subtitle="Approve to let Raichu remember these" />
           <div className="space-y-2 px-4 pb-4">
             {suggested.map((m) => (
               <div key={m.id} className="flex items-center gap-3 rounded-lg border border-warn/30 bg-warn/[.05] px-3 py-2 text-sm">
@@ -183,14 +183,14 @@ function MemorySettings() {
         </Card>
       )}
       <Card>
-        <CardHeader title={`What ARIA remembers (${approved.length})`} action={<div className="flex gap-2"><Button size="sm" variant="primary" icon={<Plus className="h-3.5 w-3.5" />} onClick={() => setEdit({ content: '', category: 'preference' })}>Add</Button>{approved.length > 0 && <Button size="sm" variant="ghost" className="text-danger" onClick={() => setClear(true)}>Clear all</Button>}</div>} />
+        <CardHeader title={`What Raichu remembers (${approved.length})`} action={<div className="flex gap-2"><Button size="sm" variant="primary" icon={<Plus className="h-3.5 w-3.5" />} onClick={() => setEdit({ content: '', category: 'preference' })}>Add</Button>{approved.length > 0 && <Button size="sm" variant="ghost" className="text-danger" onClick={() => setClear(true)}>Clear all</Button>}</div>} />
         <div className="px-4 pb-4">
           {approved.length === 0 && <Empty icon={<Brain className="h-6 w-6" />} title="No memories yet" text="Add things like “I study best after 9 PM” or “My semester ends on 30 January”." />}
           {approved.map((m) => (
             <div key={m.id} className="group flex items-center gap-3 border-b border-line/40 py-2 text-sm last:border-0">
               <Badge>{m.category}</Badge>
               <span className="flex-1">{m.content}</span>
-              <span className="text-[11px] text-faint">{m.source === 'aria' ? 'via ARIA · ' : ''}{ago(m.updated_at)}</span>
+              <span className="text-[11px] text-faint">{m.source === 'aria' ? 'via Raichu · ' : ''}{ago(m.updated_at)}</span>
               <Button size="sm" variant="ghost" className="opacity-0 group-hover:opacity-100" onClick={() => setEdit(m)}>Edit</Button>
               <Button size="icon" variant="ghost" className="opacity-0 group-hover:opacity-100" onClick={async () => { await del(`/api/memories/${m.id}/`); refresh() }} aria-label="Delete"><Trash2 className="h-3.5 w-3.5" /></Button>
             </div>
@@ -232,7 +232,7 @@ function Integrations() {
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-lg font-bold text-[#4285f4]">G</div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2"><span className="font-medium">Google</span>{google ? <Badge className="bg-success/15 text-success">Connected · {google.account_email}</Badge> : q.data.google.configured ? <Badge>Not connected</Badge> : <Badge className="bg-warn/15 text-warn">OAuth not configured</Badge>}</div>
-            <p className="mt-1 text-sm text-muted">Calendar import, Gmail search & send (send always needs your approval), Drive search, Google Tasks import. ARIA only uses services you grant.</p>
+            <p className="mt-1 text-sm text-muted">Calendar import, Gmail search & send (send always needs your approval), Drive search, Google Tasks import. Raichu only uses services you grant.</p>
             {!q.data.google.configured && <p className="mt-2 text-xs text-faint">Set <code>GOOGLE_CLIENT_ID</code>, <code>GOOGLE_CLIENT_SECRET</code> and <code>GOOGLE_REDIRECT_URI</code> in <code>backend/.env</code> (see README → Google integration).</p>}
             {google ? (
               <div className="mt-3 space-y-2">

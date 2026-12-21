@@ -27,9 +27,9 @@ export default function Approvals() {
   return (
     <div>
       <AriaTabs className="mb-4" />
-      <PageHeader title="Approvals & activity" icon={<ShieldCheck className="h-6 w-6" />} subtitle="Approve sensitive actions and review (or undo) everything ARIA has done." />
+      <PageHeader title="Approvals & activity" icon={<ShieldCheck className="h-6 w-6" />} subtitle="Approve sensitive actions and review (or undo) everything Raichu has done." />
       <details className="card mb-4 p-4 text-xs">
-        <summary className="cursor-pointer text-sm text-muted">How ARIA's permissions work</summary>
+        <summary className="cursor-pointer text-sm text-muted">How Raichu's permissions work</summary>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
         <div><Badge className="mb-1 bg-success/15 text-success">Level 1 · Automatic</Badge><div className="text-muted">Reading data, planning, drafting and creating or editing items. Every change is logged and revertible.</div></div>
         <div><Badge className="mb-1 bg-warn/15 text-warn">Level 2 · Needs your approval</Badge><div className="text-muted">Permanent deletion, sending email, changing existing calendar commitments, forgetting memories.</div></div>
@@ -38,7 +38,7 @@ export default function Approvals() {
       </details>
       <Tabs className="mb-4" value={tab} onChange={(t) => setParams({ tab: t })} tabs={[{ value: 'pending', label: 'Pending', count: pending.data?.length }, { value: 'decided', label: 'Decided' }, { value: 'history', label: 'Action history' }]} />
       {tab === 'pending' && (
-        pending.isLoading ? <Loading /> : pending.data?.length === 0 ? <Card><Empty icon={<ShieldCheck className="h-6 w-6" />} title="Nothing waiting for approval" text="When ARIA needs permission for a sensitive action, it shows up here and in the chat." /></Card>
+        pending.isLoading ? <Loading /> : pending.data?.length === 0 ? <Card><Empty icon={<ShieldCheck className="h-6 w-6" />} title="Nothing waiting for approval" text="When Raichu needs permission for a sensitive action, it shows up here and in the chat." /></Card>
           : <div className="space-y-3">{pending.data!.map((a) => <ApprovalCard key={a.id} id={a.id} initial={a} onDecided={() => pending.refetch()} />)}</div>
       )}
       {tab === 'decided' && <Decided />}
@@ -75,7 +75,7 @@ function History({ job }: { job: string }) {
       </div>
       <Card className="overflow-hidden">
         {q.isLoading && <Loading />}
-        {q.data?.length === 0 && <Empty icon={<ShieldAlert className="h-6 w-6" />} title="No ARIA actions yet" />}
+        {q.data?.length === 0 && <Empty icon={<ShieldAlert className="h-6 w-6" />} title="No Raichu actions yet" />}
         <ul className="divide-y divide-line/50">
           {q.data?.map((a) => (
             <li key={a.id} className="px-4 py-2.5">

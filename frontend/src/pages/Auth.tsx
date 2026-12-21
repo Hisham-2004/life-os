@@ -31,9 +31,9 @@ export default function AuthPage({ mode }: { mode: 'login' | 'register' }) {
         <Logo />
         <div className="my-auto max-w-md">
           <h1 className="font-display text-4xl font-semibold leading-tight">Organize your life.<br /><span className="bg-gradient-to-r from-accent to-violet bg-clip-text text-transparent">Delegate your work.</span><br />Achieve more.</h1>
-          <p className="mt-4 text-muted">Your personal digital headquarters — tasks, studies, projects, goals, habits and notes, connected by ARIA, your AI assistant.</p>
+          <p className="mt-4 text-muted">Your personal digital headquarters — tasks, studies, projects, goals, habits and notes, connected by Raichu, your AI assistant.</p>
           <div className="mt-8 space-y-3 text-sm">
-            {[[<Bot key="b" />, 'ARIA acts on your real data, in English or বাংলা'], [<GraduationCap key="g" />, 'Study center with planner, Pomodoro and exam tracking'],
+            {[[<Bot key="b" />, 'Raichu acts on your real data, in English or বাংলা'], [<GraduationCap key="g" />, 'Study center with planner, Pomodoro and exam tracking'],
               [<CalendarDays key="c" />, 'Calendar with conflict detection and free-slot suggestions'], [<ShieldCheck key="s" />, 'You stay in control: approvals, history and one-click revert']].map(([i, t], k) => (
               <div key={k} className="flex items-center gap-3 text-muted"><span className="rounded-lg bg-accent/10 p-2 text-accent [&>svg]:h-4 [&>svg]:w-4">{i}</span>{t}</div>
             ))}

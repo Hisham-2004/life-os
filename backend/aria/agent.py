@@ -152,7 +152,7 @@ def _plan(job):
         return _fail(job, str(e))
     job.refresh_from_db()
     if not job.steps.filter(kind="execute").exists():
-        err = next((e["error"] for e in events if e.get("type") == "error"), "") or "ARIA did not produce a plan."
+        err = next((e["error"] for e in events if e.get("type") == "error"), "") or "Raichu did not produce a plan."
         return _fail(job, err)
     if job.require_plan_approval:
         job.status = "awaiting_plan_approval"
@@ -282,7 +282,7 @@ def run_progress_check(job, scheduled=True):
                   "Write a short progress report in Markdown (max 150 words): status, what's on track, delays, and 1–3 concrete adjustment suggestions. "
                   "Do not invent numbers beyond the data.")
         final = None
-        for kind, payload in provider.stream("You are ARIA writing an Agent Mode progress report for LIFE OS.", [{"role": "user", "content": [{"type": "text", "text": prompt}]}], []):
+        for kind, payload in provider.stream("You are Raichu writing an Agent Mode progress report for LIFE OS.", [{"role": "user", "content": [{"type": "text", "text": prompt}]}], []):
             if kind == "final":
                 final = payload
         if final and final.text.strip():
@@ -314,7 +314,7 @@ def _deterministic_report(job, s):
         lines.append("- On schedule.")
     if s["overdue"]:
         lines.append("- Overdue: " + ", ".join(t["title"] for t in s["overdue"][:5]))
-        lines.append("- Suggestion: reschedule overdue items into your next free slots, or ask ARIA to reorganize them.")
+        lines.append("- Suggestion: reschedule overdue items into your next free slots, or ask Raichu to reorganize them.")
     if s["next_3_days"]:
         lines.append("- Next up: " + ", ".join(t["title"] for t in s["next_3_days"][:5]))
     return "\n".join(lines)

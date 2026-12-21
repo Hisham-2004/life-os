@@ -134,7 +134,7 @@ OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 AI_MAX_TOOL_ROUNDS = int(os.getenv("AI_MAX_TOOL_ROUNDS", "8"))
 
-# Web search for ARIA research (optional). Tavily is used if a key is set.
+# Web search for Raichu research (optional). Tavily is used if a key is set.
 TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "")
 
 # Google integrations (optional) — OAuth client from Google Cloud Console

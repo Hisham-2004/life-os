@@ -4,7 +4,7 @@ import { NavLink } from 'react-router-dom'
 import { get } from '../lib/api'
 import { cn } from '../lib/utils'
 
-/** Chat · Agent Mode · Activity — the three parts of ARIA in one place. */
+/** Chat · Agent Mode · Activity — the three parts of Raichu in one place. */
 export function AriaTabs({ className }: { className?: string }) {
   const status = useQuery<any>({ queryKey: ['aria-status'], queryFn: () => get('/api/aria/status/') })
   const pending = status.data?.pending_approvals ?? 0

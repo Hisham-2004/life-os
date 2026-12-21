@@ -154,7 +154,7 @@ export default function Aria() {
         {notConfigured && (
           <div className="mx-4 mt-3 flex items-start gap-2.5 rounded-xl border border-warn/40 bg-warn/10 px-4 py-3 text-sm">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warn" />
-            <div><b>ARIA's AI provider isn't configured.</b> <span className="text-muted">{status.data.error} — add your key to <code>backend/.env</code> and restart the backend. All other modules work normally.</span></div>
+            <div><b>Raichu's AI provider isn't configured.</b> <span className="text-muted">{status.data.error} — add your key to <code>backend/.env</code> and restart the backend. All other modules work normally.</span></div>
           </div>
         )}
         <div className="flex-1 overflow-y-auto">
@@ -162,7 +162,7 @@ export default function Aria() {
             {empty && (
               <div className="flex flex-col items-center pt-[8vh] text-center">
                 <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-violet shadow-glow"><Sparkles className="h-7 w-7 text-slate-950" /></div>
-                <h1 className="font-display text-2xl font-semibold">Hi {user?.profile.display_name || user?.username}, I'm ARIA.</h1>
+                <h1 className="font-display text-2xl font-semibold">Hi {user?.profile.display_name || user?.username}, I'm Raichu.</h1>
                 <p className="mt-2 max-w-md text-sm text-muted">I can plan your day, organize tasks, build study plans, manage projects and goals, and act on your LIFE OS data. English বা বাংলা — দুটোতেই বলতে পারেন।</p>
                 <div className="mt-8 grid w-full gap-2 sm:grid-cols-2">
                   {STARTERS.map((s) => (
@@ -200,7 +200,7 @@ export default function Aria() {
                 <input type="file" multiple className="hidden" accept=".pdf,.docx,.txt,.md,.csv,.pptx,.xlsx,.json,.png,.jpg,.jpeg,.gif,.webp" onChange={(e) => { upload(e.target.files); e.target.value = '' }} />
               </label>
               <VoiceButton onText={(t) => { setInput((x) => (x ? x + ' ' : '') + t); ta.current?.focus() }} />
-              <textarea ref={ta} value={input} onChange={(e) => setInput(e.target.value)} rows={1} placeholder="Message ARIA…"
+              <textarea ref={ta} value={input} onChange={(e) => setInput(e.target.value)} rows={1} placeholder="Message Raichu…"
                 onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(input) } }}
                 className="max-h-40 min-h-[36px] flex-1 resize-none bg-transparent px-1 py-2 text-sm outline-none placeholder:text-faint"
                 style={{ height: 'auto' }} onInput={(e) => { const t = e.currentTarget; t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 160) + 'px' }} />
@@ -210,7 +210,7 @@ export default function Aria() {
                 <Button variant="primary" size="icon" onClick={() => send(input)} disabled={!input.trim()} aria-label="Send"><ArrowUp className="h-4 w-4" /></Button>
               )}
             </div>
-            <div className="mt-1.5 text-center text-[10px] text-faint">ARIA acts on your data. Deletions, emails and calendar changes always ask for approval. Every action is logged and revertible in Approvals & History.</div>
+            <div className="mt-1.5 text-center text-[10px] text-faint">Raichu acts on your data. Deletions, emails and calendar changes always ask for approval. Every action is logged and revertible in Approvals & History.</div>
           </div>
         </div>
       </div>
@@ -309,7 +309,7 @@ function summarize(name: string, input: any, r: any): string {
 function MsgActions({ text }: { text: string }) {
   const invalidate = useInvalidate()
   const saveNote = async () => {
-    const title = text.split('\n').find((l) => l.trim())?.replace(/^#+\s*/, '').slice(0, 80) || 'ARIA note'
+    const title = text.split('\n').find((l) => l.trim())?.replace(/^#+\s*/, '').slice(0, 80) || 'Raichu note'
     const html = text.split(/\n{2,}/).map((p) => `<p>${p.replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c]!).replace(/\n/g, '<br>')}</p>`).join('')
     try { await post('/api/notes/', { title, content: html, tag_names: ['aria'] }); invalidate('notes'); toast.success('Saved to Notes') } catch (e: any) { toast.error(e.message) }
   }
@@ -370,7 +370,7 @@ function ConversationList({ current, open, onClose }: { current: number | null; 
         {list.data?.length === 0 && <div className="p-4 text-center text-xs text-faint">No conversations yet</div>}
         {list.data?.map((c) => <ConvItem key={c.id} c={c} active={c.id === current} onOpen={() => { nav(`/aria/${c.id}`); onClose() }} onDelete={() => setDelId(c.id)} refresh={refresh} />)}
       </div>
-      <Confirm open={delId != null} onClose={() => setDelId(null)} title="Delete conversation?" text="The conversation and its messages will be permanently deleted. Actions ARIA already took are not undone."
+      <Confirm open={delId != null} onClose={() => setDelId(null)} title="Delete conversation?" text="The conversation and its messages will be permanently deleted. Actions Raichu already took are not undone."
         onConfirm={async () => { await del(`/api/conversations/${delId}/`); if (delId === current) nav('/aria'); setDelId(null); refresh() }} />
     </div>
   )
