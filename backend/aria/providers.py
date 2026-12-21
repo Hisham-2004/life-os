@@ -50,6 +50,8 @@ class AnthropicProvider:
 
     def stream(self, system, messages, tools, max_tokens=4096):
         import anthropic
+        # Drop provider-specific extras (e.g. Gemini thought signatures) that Anthropic would reject.
+        messages = [{**m, "content": [{k: v for k, v in b.items() if k != "extra"} for b in m["content"]] if isinstance(m["content"], list) else m["content"]} for m in messages]
         kwargs = dict(model=self.model, max_tokens=max_tokens, system=system, messages=messages)
         if tools:
             kwargs["tools"] = [{"name": t["name"], "description": t["description"], "input_schema": t["parameters"]} for t in tools]
@@ -90,8 +92,16 @@ class OpenAIProvider:
             content = msg["content"] if isinstance(msg["content"], list) else [{"type": "text", "text": msg["content"]}]
             if msg["role"] == "assistant":
                 text = "".join(b.get("text", "") for b in content if b["type"] == "text")
-                calls = [{"id": b["id"], "type": "function", "function": {"name": b["name"], "arguments": json.dumps(b["input"])}}
-                         for b in content if b["type"] == "tool_use"]
+                calls = []
+                for b in content:
+                    if b["type"] == "tool_use":
+                        call = {"id": b["id"], "type": "function", "function": {"name": b["name"], "arguments": json.dumps(b["input"])}}
+                        if b.get("extra"):  # e.g. Gemini's thought_signature must be sent back unchanged
+                            call["extra_content"] = b["extra"]
+                        elif "googleapis.com" in getattr(self, "base", ""):
+                            # Older turns saved without a signature: Gemini's documented placeholder skips the check.
+                            call["extra_content"] = {"google": {"thought_signature": "skip_thought_signature_validator"}}
+                        calls.append(call)
                 m = {"role": "assistant", "content": text or None}
                 if calls:
                     m["tool_calls"] = calls
@@ -130,7 +140,10 @@ class OpenAIProvider:
                 args = json.loads(c["function"]["arguments"] or "{}")
             except json.JSONDecodeError:
                 args = {}
-            blocks.append({"type": "tool_use", "id": c["id"], "name": c["function"]["name"], "input": args})
+            block = {"type": "tool_use", "id": c.get("id") or f"call_{len(blocks)}", "name": c["function"]["name"], "input": args}
+            if c.get("extra_content"):
+                block["extra"] = c["extra_content"]
+            blocks.append(block)
         usage = data.get("usage", {})
         yield ("final", LLMResponse(blocks=blocks, stop_reason="tool_use" if msg.get("tool_calls") else "end_turn",
                                     tokens_in=usage.get("prompt_tokens", 0), tokens_out=usage.get("completion_tokens", 0)))

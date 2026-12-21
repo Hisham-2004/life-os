@@ -316,3 +316,24 @@ class ProviderFormatTests(TestCase):
         self.assertIn("<ol>", h)
         self.assertIn("<ul>", h)
         self.assertNotIn("<script>", h)
+
+
+class GeminiSignatureTests(TestCase):
+    def test_thought_signature_round_trip(self):
+        from unittest import mock
+        from django.test import override_settings
+        from aria.providers import OpenAIProvider
+        with override_settings(OPENAI_API_KEY="x", OPENAI_MODEL="m"), \
+                mock.patch.dict("os.environ", {"OPENAI_BASE_URL": "https://generativelanguage.googleapis.com/v1beta/openai"}):
+            p = OpenAIProvider()
+            resp = mock.Mock(status_code=200)
+            resp.json.return_value = {"choices": [{"message": {"content": None, "tool_calls": [
+                {"id": "c1", "type": "function", "function": {"name": "list_tasks", "arguments": "{}"},
+                 "extra_content": {"google": {"thought_signature": "SIG"}}}]}}]}
+            with mock.patch("aria.providers.requests.post", return_value=resp):
+                final = [x for k, x in p.stream("s", [{"role": "user", "content": "hi"}], []) if k == "final"][0]
+            self.assertEqual(final.blocks[0]["extra"], {"google": {"thought_signature": "SIG"}})
+            msgs = p._convert("s", [{"role": "assistant", "content": final.blocks},
+                                    {"role": "assistant", "content": [{"type": "tool_use", "id": "old", "name": "x", "input": {}}]}])
+            self.assertEqual(msgs[1]["tool_calls"][0]["extra_content"]["google"]["thought_signature"], "SIG")
+            self.assertEqual(msgs[2]["tool_calls"][0]["extra_content"]["google"]["thought_signature"], "skip_thought_signature_validator")
